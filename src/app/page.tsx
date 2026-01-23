@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import styles from "./page.module.css";
+import styles from "./_styles/page.module.css";
 import { useEffect, useState } from "react";
-import { Post } from "./types";
+import { Post } from "./_components/types";
 
 export default function Home() {
   const [posts, setPosts] = useState<Post[]>([]);

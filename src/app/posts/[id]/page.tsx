@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Post } from "../../types";
+import { Post } from "../../_components/types";
 import { useParams } from "next/navigation";
-import styles from "../../page.module.css";
+import styles from "../../_styles/page.module.css";
 import Image from "next/image";
 
 export default function Page() {
