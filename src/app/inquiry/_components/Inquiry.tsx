@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import "./Inquiry.css"
+import "../Inquiry.css"
 
 export default function Inquiry() {
   type Form = {
