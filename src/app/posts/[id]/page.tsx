@@ -1,13 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Post } from "../../_components/types";
+// import { Post } from "../../_types/types";
 import { useParams } from "next/navigation";
 import styles from "../../_styles/page.module.css";
 import Image from "next/image";
+import { MicroCmsPost } from "@/app/_types/MicroCmsPost";
 
 export default function Page() {
-  const [post, setPost] = useState<Post | null>(null);
+  const [post, setPost] = useState<MicroCmsPost | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const { id } = useParams();
 
@@ -15,10 +16,16 @@ export default function Page() {
     const fetcher = async () => {
       try {
         const res = await fetch(
-          `https://1hmfpsvto6.execute-api.ap-northeast-1.amazonaws.com/dev/posts/${id}`
+          `https://zpfgd2u1t7.microcms.io/api/v1/posts/${id}`,
+          {
+            headers: {
+              'X-MICROCMS-API-KEY': process.env
+                .NEXT_PUBLIC_MICROCMS_API_KEY as string,
+            },
+          }
         );
-        const { post } = await res.json();
-        setPost(post);
+        const data = await res.json();
+        setPost(data);
       } catch (error) {
         console.error("データ取得エラー")
       } finally {
@@ -35,17 +42,17 @@ export default function Page() {
   return (
     <div className={styles.container}>
       <Image
-        src={post.thumbnailUrl}
+        src={post.thumbnail.url}
         height={400}
         width={800}
-        alt={`${post.thumbnailUrl}の画像`}
+        alt={`${post.thumbnail}の画像`}
         className={styles.img}
       />
       <div className={styles.flex}>
         <div className={styles.date}>{post.createdAt}</div>
         <div>
           {post.categories.map(category => (
-            <span key={category} className={styles.category}>{category}</span>
+            <span key={category.id} className={styles.category}>{category.name}</span>
           ))}
         </div>
       </div>
