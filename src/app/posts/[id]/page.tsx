@@ -5,10 +5,11 @@ import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import styles from "../../_styles/page.module.css";
 import Image from "next/image";
-import { MicroCmsPost } from "@/app/_types/MicroCmsPost";
+import { MicroCmsPost } from "../../_types/MicroCmsPost";
+import Link from "next/link";
 
 export default function Page() {
-  const [post, setPost] = useState<MicroCmsPost | null>(null);
+  // const [post, setPost] = useState<MicroCmsPost | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const { id } = useParams();
 
@@ -16,7 +17,7 @@ export default function Page() {
     const fetcher = async () => {
       try {
         const res = await fetch(
-          `https://zpfgd2u1t7.microcms.io/api/v1/posts/${id}`,
+          `/api/posts/${id}`,
           {
             headers: {
               'X-MICROCMS-API-KEY': process.env

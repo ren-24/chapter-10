@@ -14,16 +14,9 @@ export default function Home() {
   useEffect(() => {
     const fetcher = async () => {
       try {
-        const res = await fetch(
-          "https://zpfgd2u1t7.microcms.io/api/v1/posts",
-          {
-            headers: {
-              'X-MICROCMS-API-KEY': process.env
-                .NEXT_PUBLIC_MICROCMS_API_KEY as string,
-            },
-          })
-        const {contents} = await res.json()
-        setPosts(contents)
+        const res = await fetch('api/posts')
+        const { posts } = await res.json()
+        setPosts(posts)
       } finally {
         setIsLoading(false);
       }
@@ -42,11 +35,11 @@ export default function Home() {
         <Link href={`/posts/${elem.id}`} key={elem.id} className={styles.box}>
           <div className={styles.flex}>
             <div className={styles.date}>{elem.createdAt}</div>
-            <div>
+            {/* <div>
               {elem.categories.map(category =>
                 <span key={category.id} className={styles.category}>{category.name}</span>
               )}
-            </div>
+            </div> */}
           </div>
           <h1 className={styles.title}>{elem.title}</h1>
           <div className={styles.content} dangerouslySetInnerHTML={{ __html: elem.content }}></div>
