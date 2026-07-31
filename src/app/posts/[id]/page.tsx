@@ -1,36 +1,26 @@
-"use client";
+'use client'
 
-import { useEffect, useState } from "react";
-// import { Post } from "../../_types/types";
-import { useParams } from "next/navigation";
-import styles from "../../_styles/page.module.css";
-import Image from "next/image";
-import { MicroCmsPost } from "../../_types/MicroCmsPost";
-import Link from "next/link";
+import { useEffect, useState } from "react"
+import { useParams } from "next/navigation"
+import styles from "../../_styles/page.module.css"
+import Image from "next/image"
+import type { PostShowResponse } from "../../api/posts/[id]/route"
 
 export default function Page() {
-  // const [post, setPost] = useState<MicroCmsPost | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
-  const { id } = useParams();
+  const [post, setPost] = useState<PostShowResponse["post"] | null>(null)
+  const [isLoading, setIsLoading] = useState(true)
+  const { id } = useParams()
 
   useEffect(() => {
     const fetcher = async () => {
       try {
-        const res = await fetch(
-          `/api/posts/${id}`,
-          {
-            headers: {
-              'X-MICROCMS-API-KEY': process.env
-                .NEXT_PUBLIC_MICROCMS_API_KEY as string,
-            },
-          }
-        );
-        const data = await res.json();
-        setPost(data);
+        const res = await fetch(`/api/posts/${id}`)
+        const { post }: PostShowResponse = await res.json()
+        setPost(post)
       } catch (error) {
-        console.error("データ取得エラー")
+        console.error("データ取得エラー", error)
       } finally {
-        setIsLoading(false);
+        setIsLoading(false)
       }
     }
     fetcher()
@@ -43,22 +33,29 @@ export default function Page() {
   return (
     <div className={styles.container}>
       <Image
-        src={post.thumbnail.url}
+        src={post.thumbnailUrl}
         height={400}
         width={800}
-        alt={`${post.thumbnail}の画像`}
+        alt={`${post.title}の画像`}
         className={styles.img}
       />
       <div className={styles.flex}>
-        <div className={styles.date}>{post.createdAt}</div>
+        <div className={styles.date}>
+          {new Date(post.createdAt).toLocaleDateString('ja-JP')}
+        </div>
         <div>
-          {post.categories.map(category => (
-            <span key={category.id} className={styles.category}>{category.name}</span>
+          {post.postCategories.map((pc) => (
+            <span key={pc.category.id} className={styles.category}>
+              {pc.category.name}
+            </span>
           ))}
         </div>
       </div>
       <h1 className={styles.title}>{post.title}</h1>
-      <div className={styles.content} dangerouslySetInnerHTML={{ __html: post?.content ?? "" }}></div>
+      <div
+        className={styles.content}
+        dangerouslySetInnerHTML={{ __html: post.content }}
+      ></div>
     </div>
-  );
+  )
 }
